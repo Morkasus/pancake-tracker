@@ -308,6 +308,7 @@ function ChildView({ isDemoMode }) {
           onTouchStart={handleHoldStart}
           onTouchEnd={handleHoldEnd}
           onTouchCancel={handleHoldEnd}
+          onContextMenu={(e) => e.preventDefault()}
           disabled={todayCompleted}
         >
           {/* Progress ring */}
