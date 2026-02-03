@@ -5,13 +5,27 @@ import StickerCollection from '../components/StickerCollection.jsx'
 import ProgressDisplay from '../components/ProgressDisplay.jsx'
 import './ChildView.css'
 
-// Celebration sound as base64 (short chime)
-const celebrationSound = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVoGAACAgICAgICAgICAgICAgICAgICAgICAgICAf3p2c3BucnZ6foKGioyLiYZ/eG9mXlZPSEJAPD08PkFGTE5QUU9MSEJBPz0+QkdNVFxnc3+JkpijrLK1s6yjlYl7bWFXUUtISUpLT1VZXWBgX1xVTEI4LygkJCUpMDpGVGJudn+GjI6NioR8cmdaT0ZAPTo3NDI0OT5ET1phZ21yeHt8e3dxaWBVS0E4Mi4sKy0wNT1JV2ZxeoCFiIqKiIN8c2lfVEtDPTo4NzY4PEJLVmFrcXZ6fX58eXRtZFtRRzw0LywtLjE3QFBZY2pvcnZ3dnRxbGZfV09GP0A+PENHS05SVVZVUk1GOzIsKCcoKy41QE5danuCh4qLi4mFf3dubWhtcHR2eHd0cG1qa29xc3R0dHZ6fn+AgH58enZ0c3N1eHt9fXt4cnBvcHFycnFwcHFzdXZ3d3Z1dXZ4enx8e3l2c3FwcHJ2e4CChYaFhH+Afn5+gIOHi4yLioeCfXhycG5ucHR3eXl3dXRzc3N0dXZ2d3d2dXNxcG9vb29wcXN1d3l6enp5d3V0c3N0dnd4eXl4dnRycHBxc3V4e36BhIWFhIOCgYGBgoKCgoKCgoKCgYGBgYGBgIB/f35+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn19fX19fX19fX19fX19fX19fX19fX19fX5+fn5+fn5+fn5+fn5+fn5+f39/f39/f39/f39/f39/f3+AgICAgICAgICAgICAgICAgICAf39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f4CAgICAgICAgICAgIB/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/gICAgICAgICAgICAgICAgICAf39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/gICAgICAgICAgICAgIB/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f3+AgICAgICAgICAgICAgICAgIB/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f4CAgICAgICAgICAgIB/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f4CAgICAgICAgICAgICAgICAf39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/gICAgICAgICAgICAgH9/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f4CAgICAgICAgICAgIB/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f3+AgICAgICAgICAgICAgH9/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/gICAgICAgICAgICAgIB/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f4CAgICAgICAgIB/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/gICAgICAgICAgH9/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f3+AgICAgICAgICAf39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/gICAgICAgICAgA==')
+// Celebration sound - create fresh each time to work on iOS
+let audioUnlocked = false
 
 const playCelebrationSound = () => {
-  celebrationSound.currentTime = 0
-  celebrationSound.volume = 0.5
-  celebrationSound.play().catch(() => {}) // Ignore errors if sound can't play
+  try {
+    // Create a new Audio each time for iOS compatibility
+    const sound = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVoGAACAgICAgICAgICAgICAgICAgICAgICAgICAf3p2c3BucnZ6foKGioyLiYZ/eG9mXlZPSEJAPD08PkFGTE5QUU9MSEJBPz0+QkdNVFxnc3+JkpijrLK1s6yjlYl7bWFXUUtISUpLT1VZXWBgX1xVTEI4LygkJCUpMDpGVGJudn+GjI6NioR8cmdaT0ZAPTo3NDI0OT5ET1phZ21yeHt8e3dxaWBVS0E4Mi4sKy0wNT1JV2ZxeoCFiIqKiIN8c2lfVEtDPTo4NzY4PEJLVmFrcXZ6fX58eXRtZFtRRzw0LywtLjE3QFBZY2pvcnZ3dnRxbGZfV09GP0A+PENHS05SVVZVUk1GOzIsKCcoKy41QE5danuCh4qLi4mFf3dubWhtcHR2eHd0cG1qa29xc3R0dHZ6fn+AgH58enZ0c3N1eHt9fXt4cnBvcHFycnFwcHFzdXZ3d3Z1dXZ4enx8e3l2c3FwcHJ2e4CChYaFhH+Afn5+gIOHi4yLioeCfXhycG5ucHR3eXl3dXRzc3N0dXZ2d3d2dXNxcG9vb29wcXN1d3l6enp5d3V0c3N0dnd4eXl4dnRycHBxc3V4e36BhIWFhIOCgYGBgoKCgoKCgoKCgYGBgYGBgIB/f35+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn19fX19fX19fX19fX19fX19fX19fX19fX5+fn5+fn5+fn5+fn5+fn5+f39/f39/f39/f39/f39/f3+AgICAgICAgICAgICAgICAgICAf39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f4CAgICAgICAgICAgIB/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/gICAgICAgICAgICAgICAgICAf39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/gICAgICAgICAgICAgIB/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f3+AgICAgICAgICAgICAgICAgIB/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f4CAgICAgICAgICAgIB/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f4CAgICAgICAgICAgICAgICAf39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/gICAgICAgICAgICAgH9/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f4CAgICAgICAgICAgIB/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f3+AgICAgICAgICAgICAgH9/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/gICAgICAgICAgICAgIB/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f4CAgICAgICAgIB/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/gICAgICAgICAgH9/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f3+AgICAgICAgICAf39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/gICAgICAgICAgA==')
+    sound.volume = 0.5
+    sound.play().catch(() => {})
+  } catch (e) {
+    // Ignore errors
+  }
+}
+
+// Unlock audio on first touch (iOS requirement)
+const unlockAudio = () => {
+  if (audioUnlocked) return
+  audioUnlocked = true
+  const sound = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=')
+  sound.volume = 0
+  sound.play().catch(() => {})
 }
 
 function ChildView({ isDemoMode }) {
@@ -206,6 +220,9 @@ function ChildView({ isDemoMode }) {
 
   const handleHoldStart = (e) => {
     if (todayCompleted) return
+    
+    // Unlock audio on iOS (must happen during user gesture)
+    unlockAudio()
     
     // Prevent default to avoid text selection and other issues
     if (e.cancelable) {
