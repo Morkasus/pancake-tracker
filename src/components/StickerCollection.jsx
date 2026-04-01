@@ -1,11 +1,31 @@
 import { useState, useEffect } from 'react'
 import './StickerCollection.css'
 
-// 30 fun stickers for kids to collect
+// 120 fun stickers for kids to collect
 const STICKERS = [
+  // Animals
   '🦁', '🐯', '🐻', '🐼', '🐨', '🐵', '🦊', '🐰', '🐱', '🐶',
-  '🦄', '🌈', '⭐', '🌟', '🎈', '🎨', '🚀', '🌻', '🦋', '🐝',
-  '🍎', '🍓', '🍕', '🍦', '🧁', '🎂', '🏆', '👑', '💎', '🎪'
+  '🐸', '🐧', '🦉', '🦚', '🦜', '🐠', '🦈', '🐙', '🦋', '🐝',
+  // Magic & Space
+  '🦄', '🐉', '🚀', '🛸', '⭐', '🌟', '🌈', '🌙', '☀️', '🪐',
+  // Food & Treats
+  '🍎', '🍓', '🍕', '🍦', '🧁', '🎂', '🍩', '🍿', '🌮', '🧇',
+  // Fun & Activities
+  '🎈', '🎨', '🎪', '🎠', '🎡', '🎢', '🎯', '🎲', '🎮', '🪄',
+  // Awards & Gems
+  '🏆', '👑', '💎', '🥇', '🎖️', '🌻', '🌺', '🍀', '🔮', '🪅',
+  // More Animals
+  '🐘', '🦒', '🦓', '🐪', '🦏', '🦛', '🐊', '🦘', '🐿️', '🦔',
+  // Ocean & Sea
+  '🐬', '🐳', '🦞', '🦀', '🐡', '🦑', '🪸', '🐚', '🪼', '🦭',
+  // Sports & Games
+  '⚽', '🏀', '🎾', '🏈', '🎱', '🏓', '🥊', '🛹', '🏄', '🤸',
+  // Nature & Plants
+  '🌵', '🌴', '🍄', '🌸', '🌷', '🍁', '🌊', '🏔️', '🌋', '🌿',
+  // Transport & Adventure
+  '🚂', '🚁', '🏎️', '⛵', '🚒', '🚜', '🪂', '🏕️', '🗺️', '⚓',
+  // Music & Arts
+  '🎸', '🎺', '🥁', '🎻', '🎤', '🎵', '🎷', '🪗', '🎹', '🎙️'
 ]
 
 function StickerCollection({ earnedCount, newStickerIndex }) {
@@ -31,7 +51,7 @@ function StickerCollection({ earnedCount, newStickerIndex }) {
 
   return (
     <div className="sticker-section">
-      <h2>🏆 My Stickers ({earnedCount}/30)</h2>
+      <h2>🏆 My Stickers ({earnedCount}/{STICKERS.length})</h2>
       <div className="sticker-grid">
         {STICKERS.map((sticker, index) => (
           <div 
